@@ -1,0 +1,4 @@
+SecurityEvent
+| where TimeGenerated >= ago(1h)
+| summarize EventCount = count() by EventID
+| order by EventCount desc
