@@ -1,0 +1,4 @@
+SecurityEvent
+| where EventID == 4728
+| project TimeGenerated, Computer, Account, TargetUserName, GroupName
+| order by TimeGenerated desc
