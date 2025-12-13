@@ -1,0 +1,5 @@
+SecurityEvent
+| where EventID == 4625
+| extend IP = coalesce(RemoteIpAddress, IpAddress)
+| summarize FailedAttempts = count() by IP, Account
+| where FailedAttempts >= 5
